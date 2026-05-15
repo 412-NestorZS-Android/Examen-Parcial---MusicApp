@@ -1,6 +1,5 @@
 package com.example.nzaragozamusicapp.ui.screens.detail
 
-import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
@@ -45,14 +44,11 @@ fun DetailScreen(
     onPlayPauseClick: () -> Unit,
     onAlbumSelected: (Album) -> Unit
 ) {
-    Log.d("NAVIGATION", "Album ID recibido: $albumId")
-
     val repository = remember { AlbumRepository() }
     var album by remember { mutableStateOf<Album?>(null) }
     var isLoading by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
-    // PARTE 4: ASEGURAR RENDER - Forzar carga
     LaunchedEffect(albumId) {
         isLoading = true
         errorMessage = null
@@ -60,7 +56,6 @@ fun DetailScreen(
         result.onSuccess { fetchedAlbum ->
             album = fetchedAlbum
             onAlbumSelected(fetchedAlbum)
-            Log.d("API_RESPONSE", "Detail: $fetchedAlbum")
             isLoading = false
         }.onFailure { error ->
             errorMessage = error.message ?: "Error al cargar el álbum"
