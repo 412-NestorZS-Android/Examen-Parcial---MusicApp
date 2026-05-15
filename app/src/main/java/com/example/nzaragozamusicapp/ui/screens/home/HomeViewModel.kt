@@ -1,6 +1,5 @@
 package com.example.nzaragozamusicapp.ui.screens.home
 
-import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
@@ -22,7 +21,6 @@ class HomeViewModel : ViewModel() {
     val errorMessage: State<String?> = _errorMessage
 
     fun loadAlbums() {
-        Log.d("STATE", "Cargando datos...")
         viewModelScope.launch {
             _isLoading.value = true
             _errorMessage.value = null

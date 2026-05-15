@@ -85,10 +85,7 @@ fun HomeScreen(
     val isLoading by viewModel.isLoading
     val errorMessage by viewModel.errorMessage
 
-    Log.d("STATE", "Albums size: ${albums.size}")
-
     LaunchedEffect(Unit) {
-        Log.d("STATE", "Cargando datos...")
         viewModel.loadAlbums()
     }
 

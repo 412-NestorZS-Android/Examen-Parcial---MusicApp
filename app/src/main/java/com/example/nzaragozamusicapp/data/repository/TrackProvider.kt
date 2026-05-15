@@ -1,6 +1,5 @@
 package com.example.nzaragozamusicapp.data.repository
 
-import android.util.Log
 import com.example.nzaragozamusicapp.data.model.Track
 
 /**
@@ -11,8 +10,6 @@ object TrackProvider {
 
     fun getTracksByArtist(artist: String): List<Track> {
         val name = artist.trim().lowercase()
-
-        Log.d("TRACK_DEBUG", "Artist recibido: $name")
 
         return when {
             name.contains("queen") -> listOf(

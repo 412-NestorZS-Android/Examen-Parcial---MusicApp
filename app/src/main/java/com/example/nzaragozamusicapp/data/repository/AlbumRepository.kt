@@ -6,7 +6,6 @@ import com.example.nzaragozamusicapp.data.model.Album
 
 /**
  * Repository class abstracting data access from the Music API.
- * Updated to log API responses as requested.
  */
 class AlbumRepository {
 
@@ -18,8 +17,6 @@ class AlbumRepository {
     suspend fun getAlbums(): Result<List<Album>> {
         return try {
             val response = apiService.getAlbums()
-            // PARTE 1: VALIDAR API - Log obligatorio
-            Log.d("API_RESPONSE", response.body().toString())
             
             if (response.isSuccessful) {
                 Result.success(response.body() ?: emptyList())
@@ -38,8 +35,6 @@ class AlbumRepository {
     suspend fun getAlbumById(id: String): Result<Album> {
         return try {
             val response = apiService.getAlbumById(id)
-            // PARTE 1: VALIDAR API - Log obligatorio
-            Log.d("API_RESPONSE", response.body().toString())
 
             if (response.isSuccessful && response.body() != null) {
                 Result.success(response.body()!!)
