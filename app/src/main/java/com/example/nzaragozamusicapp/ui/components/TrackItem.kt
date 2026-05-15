@@ -33,20 +33,7 @@ fun TrackItem(
     imageUrl: String,
     modifier: Modifier = Modifier
 ) {
-    // PARTE 2: VALIDAR URL
-    if (imageUrl.isBlank()) {
-        Log.e("IMAGE_ERROR", "URL vacía")
-    } else {
-        Log.d("IMAGE_OK", imageUrl)
-    }
-    
-    val finalImageUrl = if (imageUrl.isBlank()) {
-        ""
-    } else if (imageUrl.startsWith("http")) {
-        imageUrl
-    } else {
-        "https://musicapi.pjasoft.com${if (imageUrl.startsWith("/")) imageUrl else "/$imageUrl"}"
-    }
+    val finalImageUrl = imageUrl
 
     Card(
         modifier = modifier.fillMaxWidth(),

@@ -100,20 +100,7 @@ fun DetailScreen(
             album != null -> {
                 val currentAlbumData = album!!
                 
-                // PARTE 2: ARREGLAR IMÁGENES - Validar URL
-                if (currentAlbumData.image.isNullOrBlank()) {
-                    Log.e("IMAGE_ERROR", "URL vacía")
-                } else {
-                    Log.d("IMAGE_OK", currentAlbumData.image!!)
-                }
-
-                val imageUrl = if (currentAlbumData.image.isNullOrBlank()) {
-                    ""
-                } else if (currentAlbumData.image!!.startsWith("http")) {
-                    currentAlbumData.image!!
-                } else {
-                    "https://musicapi.pjasoft.com${if (currentAlbumData.image!!.startsWith("/")) currentAlbumData.image!! else "/${currentAlbumData.image}"}"
-                }
+                val imageUrl = currentAlbumData.fullImageUrl
 
                 val tracks = remember(currentAlbumData.artist) {
                     TrackProvider.getTracksByArtist(currentAlbumData.artist)
@@ -144,17 +131,6 @@ fun DetailScreen(
                                 placeholder = painterResource(android.R.drawable.ic_menu_gallery)
                             )
 
-                            // PARTE 5: DEBUG VISUAL
-                            Column(
-                                modifier = Modifier
-                                    .padding(16.dp)
-                                    .background(Color.Black.copy(alpha = 0.5f))
-                            ) {
-                                Text(text = "DEBUG INFO:", color = Color.Yellow, style = MaterialTheme.typography.labelSmall)
-                                Text(text = "Title: ${currentAlbumData.title}", color = Color.White, style = MaterialTheme.typography.labelSmall)
-                                Text(text = "Artist: ${currentAlbumData.artist}", color = Color.White, style = MaterialTheme.typography.labelSmall)
-                                Text(text = "Img: ${currentAlbumData.image}", color = Color.White, style = MaterialTheme.typography.labelSmall)
-                            }
 
                             Box(
                                 modifier = Modifier

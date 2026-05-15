@@ -19,4 +19,18 @@ data class Album(
     val image: String?,
     @SerializedName("description")
     val description: String
-)
+) {
+    /**
+     * Devuelve la URL completa de la imagen del álbum.
+     * Maneja casos donde la URL es nula, vacía, absoluta o relativa.
+     */
+    val fullImageUrl: String
+        get() {
+            if (image.isNullOrBlank()) return ""
+            if (image.startsWith("http")) return image
+            
+            val baseUrl = "https://musicapi.pjasoft.com"
+            val sanitizedPath = if (image.startsWith("/")) image else "/$image"
+            return "$baseUrl$sanitizedPath"
+        }
+}

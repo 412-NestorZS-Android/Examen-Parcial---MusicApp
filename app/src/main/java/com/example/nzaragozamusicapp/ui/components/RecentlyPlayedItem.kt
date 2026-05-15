@@ -29,20 +29,7 @@ fun RecentlyPlayedItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // PARTE 2: VALIDAR URL
-    if (album.image.isNullOrBlank()) {
-        Log.e("IMAGE_ERROR", "URL vacía")
-    } else {
-        Log.d("IMAGE_OK", album.image)
-    }
-    
-    val imageUrl = if (album.image.isNullOrBlank()) {
-        ""
-    } else if (album.image.startsWith("http")) {
-        album.image
-    } else {
-        "https://musicapi.pjasoft.com${if (album.image.startsWith("/")) album.image else "/${album.image}"}"
-    }
+    val imageUrl = album.fullImageUrl
 
     Card(
         modifier = modifier
