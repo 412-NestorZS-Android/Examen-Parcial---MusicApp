@@ -7,7 +7,6 @@ import retrofit2.http.Path
 
 /**
  * Retrofit service interface for the Music API.
- * Updated to return Response wrapper for better logging and error handling.
  */
 interface MusicApiService {
 

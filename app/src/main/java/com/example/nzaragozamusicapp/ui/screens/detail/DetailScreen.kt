@@ -1,8 +1,5 @@
 package com.example.nzaragozamusicapp.ui.screens.detail
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -26,10 +23,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.nzaragozamusicapp.data.model.Album
-import com.example.nzaragozamusicapp.data.repository.AlbumRepository
 import com.example.nzaragozamusicapp.data.repository.TrackProvider
 import com.example.nzaragozamusicapp.ui.components.MiniPlayer
 import com.example.nzaragozamusicapp.ui.components.TrackItem
@@ -42,24 +39,16 @@ fun DetailScreen(
     currentAlbum: Album?,
     isPlaying: Boolean,
     onPlayPauseClick: () -> Unit,
-    onAlbumSelected: (Album) -> Unit
+    onAlbumSelected: (Album) -> Unit,
+    viewModel: DetailViewModel = viewModel()
 ) {
-    val repository = remember { AlbumRepository() }
-    var album by remember { mutableStateOf<Album?>(null) }
-    var isLoading by remember { mutableStateOf(true) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+    val album by viewModel.album
+    val isLoading by viewModel.isLoading
+    val errorMessage by viewModel.errorMessage
 
     LaunchedEffect(albumId) {
-        isLoading = true
-        errorMessage = null
-        val result = repository.getAlbumById(albumId)
-        result.onSuccess { fetchedAlbum ->
-            album = fetchedAlbum
+        viewModel.loadAlbum(albumId) { fetchedAlbum ->
             onAlbumSelected(fetchedAlbum)
-            isLoading = false
-        }.onFailure { error ->
-            errorMessage = error.message ?: "Error al cargar el álbum"
-            isLoading = false
         }
     }
 

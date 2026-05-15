@@ -33,7 +33,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -44,7 +43,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.nzaragozamusicapp.data.model.Album
-import com.example.nzaragozamusicapp.data.repository.AlbumRepository
 import com.example.nzaragozamusicapp.ui.components.AlbumCard
 import com.example.nzaragozamusicapp.ui.components.MiniPlayer
 import com.example.nzaragozamusicapp.ui.components.RecentlyPlayedItem
@@ -56,7 +54,6 @@ import com.example.nzaragozamusicapp.ui.theme.GradientStart
 import com.example.nzaragozamusicapp.ui.theme.PurpleGlow
 import com.example.nzaragozamusicapp.ui.theme.PurpleLight
 import com.example.nzaragozamusicapp.ui.theme.PurplePrimary
-import com.example.nzaragozamusicapp.ui.theme.TextMuted
 import com.example.nzaragozamusicapp.ui.theme.TextPrimary
 import com.example.nzaragozamusicapp.ui.theme.TextSecondary
 
